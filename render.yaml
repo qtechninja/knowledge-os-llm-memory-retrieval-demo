@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: knowledge-os-llm-memory-retrieval-demo-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: node server.js
+    plan: free
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: FRONTEND_URL
+        value: https://knowledge-os-llm-memory-retrieval-demo-web.onrender.com
+
+  - type: web
+    name: knowledge-os-llm-memory-retrieval-demo-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://knowledge-os-llm-memory-retrieval-demo-api.onrender.com/api
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
